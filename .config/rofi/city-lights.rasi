@@ -1,0 +1,53 @@
+/* City Lights: matches Alacritty and Waybar. */
+@theme "default"
+
+* {
+    font: "JetBrainsMono Nerd Font Mono 12";
+    background: #171d23;
+    foreground: #b7c5d3;
+    normal-background: #171d23;
+    normal-foreground: #b7c5d3;
+    alternate-normal-background: #171d23;
+    alternate-normal-foreground: #b7c5d3;
+    selected-normal-background: #539afc;
+    selected-normal-foreground: #171d23;
+    active-background: #171d23;
+    active-foreground: #8bd49c;
+    alternate-active-background: #171d23;
+    alternate-active-foreground: #8bd49c;
+    selected-active-background: #539afc;
+    selected-active-foreground: #171d23;
+    urgent-background: #171d23;
+    urgent-foreground: #d95468;
+    alternate-urgent-background: #171d23;
+    alternate-urgent-foreground: #d95468;
+    selected-urgent-background: #d95468;
+    selected-urgent-foreground: #171d23;
+    border-color: #539afc;
+    separatorcolor: #333f4a;
+    background-color: transparent;
+}
+
+window {
+    background-color: @background;
+    border: 2px;
+    border-color: @border-color;
+    border-radius: 8px;
+    padding: 16px;
+    width: 40%;
+}
+
+inputbar {
+    padding: 8px;
+    spacing: 8px;
+    text-color: @foreground;
+}
+
+prompt, textbox-prompt-colon { text-color: #70e1e8; }
+entry { text-color: @foreground; placeholder: "Search applications or commands"; placeholder-color: #b7c5d3; }
+listview { lines: 10; spacing: 4px; padding: 10px 0 0; border: 1px 0 0; border-color: @separatorcolor; }
+element { padding: 8px; border: 0; border-radius: 4px; }
+element-text, element-icon { background-color: inherit; text-color: inherit; }
+scrollbar { handle-color: #41505e; }
+message { border-color: @separatorcolor; }
+textbox { text-color: @foreground; }

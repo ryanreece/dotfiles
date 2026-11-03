@@ -63,3 +63,17 @@ installer links to this repository. The override inherits Fedora's packaged
 `/etc/xdg/waybar/config.jsonc` to retain its modules and layout. On other
 systems, adjust the include path to the packaged Waybar configuration.
 After editing, run `pkill -USR2 -x waybar` to reload Waybar.
+
+## City Lights theme
+
+Waybar and Rofi use the City Lights palette from Alacritty: a dark blue-gray
+background, blue selection, cyan accents, and green/yellow/red status colors.
+The installer links `.config/waybar/style.css`, `.config/rofi/config.rasi`, and
+`.config/rofi/city-lights.rasi` into the user configuration. The fonts use
+JetBrainsMono Nerd Font Mono, installed by the day-zero desktop font task.
+Waybar's colored text identifies modules, while warning and critical states
+remain yellow and red. Tray application icons retain their own icon colors.
+
+Edit the CSS for Waybar or `city-lights.rasi` for Rofi to adjust the palette.
+Reload Waybar with `pkill -USR2 -x waybar`; Rofi reads the theme on its next launch
+with Super+D.

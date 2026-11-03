@@ -1,0 +1,87 @@
+/* City Lights: matches the Alacritty palette in these dotfiles. */
+@define-color background #171d23;
+@define-color foreground #b7c5d3;
+@define-color surface #333f4a;
+@define-color muted #41505e;
+@define-color blue #539afc;
+@define-color cyan #70e1e8;
+@define-color green #8bd49c;
+@define-color yellow #ebbf83;
+@define-color red #d95468;
+@define-color pink #e27e8d;
+
+* {
+    font-family: "JetBrainsMono Nerd Font Mono", "Font Awesome 7 Free", "Font Awesome 7 Brands", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: @background;
+    color: @foreground;
+    border-top: 2px solid @surface;
+}
+
+tooltip {
+    background-color: @background;
+    color: @foreground;
+    border: 1px solid @blue;
+}
+
+tooltip label { color: @foreground; }
+
+#workspaces button {
+    color: @foreground;
+    background-color: transparent;
+    padding: 0 8px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button:hover { background: @surface; }
+#workspaces button.focused, #workspaces button.active {
+    color: @background;
+    background-color: @blue;
+}
+#workspaces button.urgent { background-color: @red; color: @background; }
+
+#window { padding: 0 12px; color: @foreground; }
+#mode, #scratchpad, #idle_inhibitor, #pulseaudio, #wireplumber,
+#network, #power-profiles-daemon, #cpu, #memory, #temperature,
+#backlight, #language, #keyboard-state, #battery, #clock, #tray,
+#disk, #custom-media, #custom-power, #mpd, #privacy {
+    background-color: @background;
+    padding: 0 10px;
+    margin: 2px 0;
+}
+
+#mode { background-color: @surface; color: @cyan; }
+#scratchpad { color: @cyan; }
+#scratchpad.empty { padding: 0; }
+#idle_inhibitor { color: @muted; }
+#idle_inhibitor.activated { color: @yellow; }
+#pulseaudio, #wireplumber { color: @yellow; }
+#pulseaudio.muted, #wireplumber.muted { color: @muted; }
+#network { color: @blue; }
+#network.disconnected { color: @red; }
+#power-profiles-daemon { color: @blue; }
+#power-profiles-daemon.performance { color: @yellow; }
+#power-profiles-daemon.power-saver { color: @green; }
+#cpu { color: @green; }
+#memory { color: @pink; }
+#temperature { color: @yellow; }
+#temperature.critical { color: @red; background-color: @surface; }
+#backlight { color: @cyan; }
+#language, #keyboard-state { color: @foreground; }
+#battery { color: @foreground; }
+#battery.charging, #battery.plugged { color: @green; }
+#battery.warning:not(.charging):not(.plugged) { color: @yellow; }
+#battery.critical:not(.charging):not(.plugged) { color: @red; background-color: @surface; }
+#clock { color: @cyan; }
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { background-color: @red; }
+#disk, #custom-media, #mpd { color: @green; }
+#custom-power { color: @red; }
+#privacy-item { padding: 0 5px; color: @yellow; }
