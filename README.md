@@ -45,3 +45,15 @@ To add new dotfiles to be managed by this repo:
 1. Add the file to this repository, maintaining the correct directory structure.
 2. Edit the `install_dotfiles.sh` script and add the file path to the `dotfiles` array.
 
+
+## Fedora Sway
+
+`install_dotfiles.sh` links `~/.config/sway/config.d` to this repository, backing
+up an existing directory first. The Fedora Sway layered config loads these
+drop-ins automatically; custom configs must include them explicitly.
+
+The drop-ins configure Alacritty for Super+Enter and Rofi, Super+BackSpace for
+vertical splits, and Super+T for tabs. Monitor scaling is 125% for the specific
+Dell display identified in `99-monitor-scaling.conf`; edit that file for other
+monitors. Press Super+Shift+C after editing to reload Sway. New files added to
+this directory also live in the repo; use Git to commit them.

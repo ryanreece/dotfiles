@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Set the path of the dotfiles repo to the current working directory
-DOTFILES_DIR="$(pwd)"
+# Resolve the repository from the script location, even when run elsewhere.
+DOTFILES_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 # Color codes
 RED='\033[0;31m'
@@ -23,7 +23,7 @@ create_symlink() {
     fi
 
     # Check if the target file already exists
-    if [ -e "$target_file" ]; then
+    if [ -e "$target_file" ] || [ -L "$target_file" ]; then
         # If it's already a symlink to our dotfile, skip it
         if [ -L "$target_file" ] && [ "$(readlink "$target_file")" = "$source_file" ]; then
             echo -e "${YELLOW}Symlink already exists:${NC} $target_file"
@@ -72,5 +72,8 @@ dotfiles=(
 for file in "${dotfiles[@]}"; do
     install_dotfile "$file"
 done
+
+# Link the entire directory so future Sway drop-ins are managed here too.
+create_symlink "$DOTFILES_DIR/.config/sway/config.d" "$HOME/.config/sway/config.d"
 
 echo -e "${GREEN}Dotfiles installation complete!${NC}"
