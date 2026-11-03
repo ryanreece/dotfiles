@@ -57,3 +57,9 @@ vertical splits, and Super+T for tabs. Monitor scaling is 125% for the specific
 Dell display identified in `99-monitor-scaling.conf`; edit that file for other
 monitors. Press Super+Shift+C after editing to reload Sway. New files added to
 this directory also live in the repo; use Git to commit them.
+
+Waybar is placed at the bottom by `~/.config/waybar/config.jsonc`, which the
+installer links to this repository. The override inherits Fedora's packaged
+`/etc/xdg/waybar/config.jsonc` to retain its modules and layout. On other
+systems, adjust the include path to the packaged Waybar configuration.
+After editing, run `pkill -USR2 -x waybar` to reload Waybar.

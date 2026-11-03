@@ -1,0 +1,4 @@
+{
+    "position": "bottom",
+    "include": "/etc/xdg/waybar/config.jsonc"
+}
