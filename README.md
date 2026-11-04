@@ -52,7 +52,7 @@ To add new dotfiles to be managed by this repo:
 up an existing directory first. The Fedora Sway layered config loads these
 drop-ins automatically; custom configs must include them explicitly.
 
-The drop-ins configure Alacritty for Super+Enter and Rofi, Super+BackSpace for
+The drop-ins configure Alacritty for Super+Enter and Rofi for Super+Space, Super+BackSpace for
 vertical splits, Super+T for tabs, and Super+Shift+S for Flameshot screenshots.
 Flameshot is installed by the day-zero Ansible desktop role. Monitor scaling is 125% for the specific
 Dell display identified in `99-monitor-scaling.conf`; edit that file for other
@@ -77,4 +77,4 @@ remain yellow and red. Tray application icons retain their own icon colors.
 
 Edit the CSS for Waybar or `city-lights.rasi` for Rofi to adjust the palette.
 Reload Waybar with `pkill -USR2 -x waybar`; Rofi reads the theme on its next launch
-with Super+D.
+with Super+Space.
