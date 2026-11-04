@@ -53,7 +53,8 @@ up an existing directory first. The Fedora Sway layered config loads these
 drop-ins automatically; custom configs must include them explicitly.
 
 The drop-ins configure Alacritty for Super+Enter and Rofi, Super+BackSpace for
-vertical splits, and Super+T for tabs. Monitor scaling is 125% for the specific
+vertical splits, Super+T for tabs, and Super+Shift+S for Flameshot screenshots.
+Flameshot is installed by the day-zero Ansible desktop role. Monitor scaling is 125% for the specific
 Dell display identified in `99-monitor-scaling.conf`; edit that file for other
 monitors. Press Super+Shift+C after editing to reload Sway. New files added to
 this directory also live in the repo; use Git to commit them.
