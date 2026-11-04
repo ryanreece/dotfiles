@@ -78,3 +78,18 @@ remain yellow and red. Tray application icons retain their own icon colors.
 Edit the CSS for Waybar or `city-lights.rasi` for Rofi to adjust the palette.
 Reload Waybar with `pkill -USR2 -x waybar`; Rofi reads the theme on its next launch
 with Super+Space.
+
+## Rofi calculator
+
+Super+C opens the Qalculate-backed Rofi calculator on Sway. Super+Shift+Space
+keeps its default floating-mode binding. Enter a formula and press Enter to
+calculate, then Enter again to copy the result to the Wayland clipboard.
+Escape cancels without copying. This dialog calculates on submission, rather
+than showing live results as you type. Unit conversions such as `10 inches to
+cm` work too. Open Qalculate from the application launcher for the full GUI.
+
+The day-zero `qalculate` tag installs `qalculate-gtk`, `qalc` (Fedora package
+`qalculate`), Rofi, and `wl-clipboard`. The dotfiles installer links
+`~/.config/rofi/calculator.sh`. Run it after updating this repo, then reload
+Sway with Super+Shift+C. Custom XDG_CONFIG_HOME setups should link the script
+under that config directory instead. No compiled Rofi plugin is required.
