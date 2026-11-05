@@ -66,7 +66,6 @@ dotfiles=(
     ".config/waybar/config.jsonc"
     ".config/waybar/style.css"
     ".config/rofi/config.rasi"
-    ".config/rofi/calculator.sh"
     ".config/rofi/city-lights.rasi"
     ".config/regolith3/autostart.sh"
     ".config/regolith3/Xresources"

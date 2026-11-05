@@ -81,16 +81,15 @@ with Super+Space.
 
 ## Rofi calculator
 
-Super+C opens the native rofi-calc mode on Sway, with results updating while
-you type. Enter copies the current result to the Wayland clipboard; Escape
-cancels. Super+Shift+Space keeps its default floating-mode binding. Unit
-conversions such as `10 inches to cm` work too. Open Qalculate from the
-application launcher for the full GUI.
+Super+C launches native rofi-calc directly on Sway, with results updating as
+you type. Enter adds the current result to history; Escape closes the window.
+The plugin uses its own default keybindings and behavior. There is no custom
+calculator script or clipboard wrapper. Super+Shift+Space keeps its default
+floating-mode binding. Open Qalculate from the application launcher for the GUI.
 
 The day-zero `qalculate` tag installs Qalculate GTK, its CLI engine, Rofi,
-`wl-clipboard`, and rofi-calc. On Fedora and Debian, it builds a pinned plugin
-into `~/.local/lib/rofi`; Arch uses its packaged plugin. Rerun that tag after
-upgrading Rofi so the plugin is rebuilt against the installed headers.
-The dotfiles installer links `~/.config/rofi/calculator.sh`; the existing
-Super+C binding invokes it. The launcher explicitly shows Rofi's message widget
-so the live result remains visible with the City Lights theme.
+and unmodified upstream rofi-calc. On Fedora and Debian, it builds a pinned
+plugin into `~/.local/lib/rofi`; Arch uses its packaged plugin. The shortcut
+adds the user-local plugin directory through `ROFI_PLUGIN_PATH`, while keeping
+Rofi's system plugin search path. Rerun the tag after upgrading Rofi to rebuild
+against the installed headers.
