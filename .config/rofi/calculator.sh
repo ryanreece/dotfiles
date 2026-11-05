@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Qalculate-backed Rofi dialog for Wayland. No input is evaluated by the shell.
+# Native rofi-calc shows results while typing; Enter copies the current result.
 set -euo pipefail
 
 for dependency in rofi qalc wl-copy; do
@@ -13,27 +13,18 @@ for dependency in rofi qalc wl-copy; do
     fi
 done
 
-expression=''
-while true; do
-    if ! expression=$(rofi -dmenu -p 'Calculate' -filter "$expression" \
-        -mesg 'Enter an expression, e.g. (25 * 4) / 3 or 10 inches to cm' \
-        -theme-str 'entry { placeholder: "Enter a calculation"; }' </dev/null); then
-        exit 0
-    fi
-    [[ -n "${expression//[[:space:]]/}" ]] || exit 0
+# Fedora/Debian builds are user-local; Arch supplies the plugin system-wide.
+plugin_args=()
+if [[ -f "$HOME/.local/lib/rofi/libcalc.so" ]]; then
+    plugin_args=(-plugin-path "$HOME/.local/lib/rofi")
+fi
 
-    # Leading whitespace prevents expressions from being parsed as CLI options.
-    # Limit calculation time and close stdin so qalc cannot prompt interactively.
-    if ! result=$(qalc --terse --time 2000 " $expression" </dev/null 2>&1) || [[ -z "$result" ]]; then
-        rofi -e "Could not calculate: $expression" || true
-        continue
-    fi
-
-    # Result output is a single selectable row, even when qalc returns newlines.
-    result=${result//$'\n'/ }
-    if printf '%s\n' "$result" | rofi -dmenu -only-match -p 'Result' \
-        -mesg 'Enter to copy; Escape to cancel' >/dev/null; then
+# Capture stdout rather than interpolating calculator input into a shell command.
+if result=$(rofi "${plugin_args[@]}" -show calc -modi calc \
+    -no-show-match -no-sort -no-history -terse -lines 0 \
+    -hint-welcome 'Type a calculation; Enter copies the result' \
+    -theme-str 'mainbox { children: [inputbar, message]; } entry { placeholder: "Enter a calculation"; }'); then
+    if [[ -n "$result" ]]; then
         printf '%s' "$result" | wl-copy
     fi
-    exit 0
-done
+fi
