@@ -19,6 +19,11 @@ source $ZSH/oh-my-zsh.sh
 
 # User configuration
 
+# Use Neovim for sudoedit and applications that launch a text editor.
+export EDITOR="nvim"
+export VISUAL="nvim"
+export SUDO_EDITOR="nvim"
+
 # Fix AnyConnect SAML prompt
 export WEBKIT_DISABLE_DMABUF_RENDERER=1
 
