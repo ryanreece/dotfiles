@@ -1,4 +1,7 @@
 {
     "position": "bottom",
+    "clock": {
+        "format": "{:%H:%M  %Y-%m-%d}"
+    },
     "include": "/etc/xdg/waybar/config.jsonc"
 }
